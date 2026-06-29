@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💛 A Little Gift For You</title>
+  <meta name="description" content="A special, personal gift wrapped in golden petals — just for you." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Sacramento&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            caveat: ['Caveat', 'cursive'],
+            sacramento: ['Sacramento', 'cursive'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF8E7',
+            petal: '#FFF0C0',
+            gold: '#D4A017',
+            softgold: '#E8C547',
+            blush: '#FFE4B5',
+            rosegold: '#C8956C',
+            warmwhite: '#FFFBF0',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '33%': { transform: 'translateY(-15px) rotate(2deg)' },
+              '66%': { transform: 'translateY(-8px) rotate(-1deg)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '0.3', transform: 'scale(0.8)' },
+            },
+            spinVinyl: {
+              from: { transform: 'rotate(0deg)' },
+              to: { transform: 'rotate(360deg)' },
+            },
+            fadeInUp: {
+              from: { opacity: '0', transform: 'translateY(30px)' },
+              to: { opacity: '1', transform: 'translateY(0)' },
+            },
+            bloomPetal: {
+              '0%': { transform: 'scale(0) rotate(0deg)', opacity: '0' },
+              '50%': { opacity: '1' },
+              '100%': { transform: 'scale(1) rotate(720deg)', opacity: '0' },
+            },
+            wobble: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            },
+            waveform: {
+              '0%, 100%': { height: '6px' },
+              '50%': { height: '20px' },
+            },
+            progress: {
+              from: { width: '0%' },
+              to: { width: '60%' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            },
+            pulseRing: {
+              '0%': { transform: 'scale(0.8)', opacity: '1' },
+              '100%': { transform: 'scale(2)', opacity: '0' },
+            },
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            twinkle: 'twinkle 2s ease-in-out infinite',
+            spinVinyl: 'spinVinyl 3s linear infinite',
+            fadeInUp: 'fadeInUp 0.8s ease forwards',
+            bloomPetal: 'bloomPetal 1.5s ease-out forwards',
+            wobble: 'wobble 3s ease-in-out infinite',
+            waveform: 'waveform 0.8s ease-in-out infinite',
+            progress: 'progress 45s linear forwards',
+            shimmer: 'shimmer 3s linear infinite',
+            pulseRing: 'pulseRing 1.5s ease-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @keyframes routeFlow {
+      to {
+        stroke-dashoffset: -20px;
+      }
+    }
+
+    .animate-route-line {
+      animation: routeFlow 1.2s linear infinite;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #FFF8E7;
+    }
+
+    /* ─── PHASE 1: LOCK SCREEN ─── */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, #FFF4D0 0%, #FFE8A0 40%, #FFD97D 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Floating BG elements */
+    .bg-element {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cloud {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50px;
+      filter: blur(2px);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 60%;
+      height: 130%;
+      top: -50%;
+      left: 15%;
+    }
+
+    .cloud::after {
+      width: 40%;
+      height: 110%;
+      top: -40%;
+      right: 10%;
+    }
+
+    .star {
+      color: #E8C547;
+      font-size: 1rem;
+    }
+
+    .moon {
+      color: #FFD700;
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 8px #FFD70088);
+    }
+
+    /* PIN dots */
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #C8956C;
+      background: transparent;
+      transition: all 0.3s cubic-bezier(.68, -.55, .27, 1.55);
+    }
+
+    .pin-dot.filled {
+      background: #D4A017;
+      border-color: #D4A017;
+      box-shadow: 0 0 10px #D4A01755;
+      transform: scale(1.15);
+    }
+
+    .pin-dot.error {
+      background: #e05e5e;
+      border-color: #e05e5e;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20%,
+      60% {
+        transform: translateX(-6px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    /* Keypad buttons */
+    .key-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1.5px solid rgba(200, 149, 108, 0.4);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #7a5c35;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(200, 149, 108, 0.15);
+    }
+
+    .key-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: scale(1.08);
+    }
+
+    .key-btn:active {
+      transform: scale(0.93);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ─── PHASE 2: FLOWER BURST ─── */
+    #flowerBurst {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, #FFF4A0, #FFE066, #FFD700);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #flowerBurst.active {
+      display: flex;
+    }
+
+    .burst-flower {
+      position: absolute;
+      font-size: 3rem;
+      pointer-events: none;
+      animation: burstAnim 1.8s ease-out forwards;
+    }
+
+    @keyframes burstAnim {
+      0% {
+        transform: scale(0) rotate(0deg) translateY(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      60% {
+        transform: scale(1.4) rotate(180deg) translateY(-30px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.5) rotate(360deg) translateY(-80px);
+        opacity: 0;
+      }
+    }
+
+    /* ─── PHASE 3: MEMORY LANE ─── */
+    #memoryLane {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, #FFF8E7 0%, #FFF0C0 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #memoryLane.visible {
+      opacity: 1;
+    }
+
+    /* Polaroid */
+    .polaroid {
+      background: white;
+      padding: 12px 12px 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .polaroid .caption {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: #7a5c35;
+    }
+
+    /* Tape effect */
+    .tape {
+      position: absolute;
+      width: 60px;
+      height: 20px;
+      background: rgba(255, 220, 120, 0.7);
+      border-radius: 2px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      top: -10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Vinyl record */
+    .vinyl {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%,
+          #f5e87a 0%, #f5e87a 8%,
+          #2c2c2c 8%, #2c2c2c 15%,
+          #1a1a1a 15%, #1a1a1a 30%,
+          #2a2a2a 30%, #2a2a2a 45%,
+          #1a1a1a 45%, #1a1a1a 60%,
+          #2a2a2a 60%, #2a2a2a 75%,
+          #1a1a1a 75%);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    /* Progress bar */
+    .music-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D4A017, #E8C547);
+      width: 35%;
+      transition: width 0.1s linear;
+    }
+
+    /* Waveform bars */
+    .wave-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: #D4A017;
+      transition: height 0.1s ease;
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+      background: linear-gradient(135deg, #e8f4d0 0%, #d0e8b0 50%, #c8e0a0 100%);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(100, 140, 60, 0.1) 0px, rgba(100, 140, 60, 0.1) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(100, 140, 60, 0.1) 0px, rgba(100, 140, 60, 0.1) 1px, transparent 1px, transparent 40px);
+    }
+
+    /* Map pin */
+    .map-pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .map-pin .pin-head {
+      width: 16px;
+      height: 16px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: #D4A017;
+      box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.3);
+    }
+
+    .map-pin .pin-label {
+      margin-top: 6px;
+      background: white;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.65rem;
+      font-family: 'Caveat', cursive;
+      color: #7a5c35;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+    }
+
+    /* Floating Instagram */
+    #igFloat {
+      position: fixed;
+      right: 20px;
+      bottom: 80px;
+      z-index: 999;
+    }
+
+    /* Voice note waveform dynamic */
+    .playing .wave-bar {
+      animation: waveform 0.4s ease-in-out infinite alternate;
+    }
+
+    /* Card fade in */
+    .card-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .card-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    #memoryLane::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #memoryLane::-webkit-scrollbar-track {
+      background: #FFF8E7;
+    }
+
+    #memoryLane::-webkit-scrollbar-thumb {
+      background: #E8C547;
+      border-radius: 10px;
+    }
+
+    /* Pin/pushpin */
+    .pushpin {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle at 40% 35%, #ff6b6b, #cc2222);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .pushpin::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 10px;
+      background: #aaa;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Note paper */
+    .note-paper {
+      background: linear-gradient(180deg, #fffde7 0%, #fff9c4 100%);
+      border-left: 3px solid #FFD54F;
+      font-family: 'Caveat', cursive;
+      position: relative;
+    }
+
+    .note-paper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(transparent, transparent 27px, rgba(0, 0, 0, 0.05) 27px, rgba(0, 0, 0, 0.05) 28px);
+    }
+
+    /* gradient header */
+    .page-header {
+      background: linear-gradient(160deg, #FFE87A 0%, #FFD43B 50%, #FCC419 100%);
+    }
+
+    /* glow text */
+    .glow-text {
+      text-shadow: 0 0 20px rgba(212, 160, 23, 0.4);
+    }
+
+    /* photo placeholder gradient */
+    .photo-slot {
+      background: linear-gradient(135deg, #FFE4B5 0%, #FFDEA8 50%, #FFD080 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: rgba(200, 149, 108, 0.5);
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .key-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════
+     PHASE 1 — LOCK SCREEN
+════════════════════════════════════════════════ -->
+  <div id="lockScreen">
+
+    <!-- Floating BG Clouds -->
+    <div class="bg-element cloud"
+      style="width:120px;height:40px;top:8%;left:5%;animation:float 8s ease-in-out infinite;"></div>
+    <div class="bg-element cloud"
+      style="width:90px;height:30px;top:15%;right:8%;animation:float 10s ease-in-out infinite 2s;"></div>
+    <div class="bg-element cloud"
+      style="width:150px;height:50px;bottom:20%;left:2%;animation:float 12s ease-in-out infinite 1s;opacity:0.6;"></div>
+    <div class="bg-element cloud"
+      style="width:80px;height:28px;bottom:30%;right:5%;animation:float 9s ease-in-out infinite 3s;opacity:0.5;"></div>
+
+    <!-- Stars -->
+    <div class="bg-element star" style="top:12%;left:25%;animation:twinkle 2.5s ease-in-out infinite;">✦</div>
+    <div class="bg-element star"
+      style="top:20%;right:22%;animation:twinkle 3s ease-in-out infinite 0.5s;font-size:0.7rem;">✦</div>
+    <div class="bg-element star"
+      style="bottom:35%;left:15%;animation:twinkle 2s ease-in-out infinite 1s;font-size:0.5rem;">✦</div>
+    <div class="bg-element star" style="bottom:25%;right:18%;animation:twinkle 3.5s ease-in-out infinite 0.8s;">✦</div>
+    <div class="bg-element star"
+      style="top:35%;left:8%;animation:twinkle 2.2s ease-in-out infinite 1.5s;font-size:0.6rem;">✦</div>
+    <div class="bg-element star"
+      style="top:45%;right:6%;animation:twinkle 2.8s ease-in-out infinite 0.3s;font-size:0.8rem;">✦</div>
+
+    <!-- Moon -->
+    <div class="bg-element moon" style="top:5%;right:15%;animation:float 14s ease-in-out infinite 0.5s;">🌙</div>
+
+    <!-- Floating petals -->
+    <div class="bg-element"
+      style="top:60%;left:10%;font-size:1.5rem;animation:float 7s ease-in-out infinite 2s;opacity:0.6;">🌸</div>
+    <div class="bg-element"
+      style="top:25%;left:80%;font-size:1.2rem;animation:float 9s ease-in-out infinite 1s;opacity:0.5;">🌼</div>
+    <div class="bg-element"
+      style="bottom:15%;left:55%;font-size:1rem;animation:float 11s ease-in-out infinite 3s;opacity:0.5;">🌺</div>
+
+    <!-- Lock Card -->
+    <div class="flex flex-col items-center gap-6 z-10 px-6">
+
+      <!-- Lock icon area -->
+      <div class="flex flex-col items-center gap-2">
+        <div class="relative">
+          <div id="lockIcon" class="text-6xl transition-all duration-500"
+            style="filter:drop-shadow(0 4px 12px rgba(212,160,23,0.4));">
+            🔒
+          </div>
+          <!-- pulse rings -->
+          <div class="absolute inset-0 rounded-full"
+            style="animation:pulseRing 2s ease-out infinite;background:rgba(212,160,23,0.2);border-radius:50%;"></div>
+        </div>
+
+        <p class="font-sacramento text-3xl text-amber-700 glow-text" style="letter-spacing:0.5px;">
+          From: Someone Special
+        </p>
+        <p class="font-sacramento text-2xl text-amber-600" style="letter-spacing:0.5px;">
+          For: You 💛
+        </p>
+      </div>
+
+      <!-- PIN dots -->
+      <div class="flex gap-4 my-2" id="pinDots">
+        <div class="pin-dot" id="dot0"></div>
+        <div class="pin-dot" id="dot1"></div>
+        <div class="pin-dot" id="dot2"></div>
+        <div class="pin-dot" id="dot3"></div>
+      </div>
+
+      <!-- Hint -->
+      <p class="font-caveat text-amber-600 text-base" style="opacity:0.8;">enter PIN to open your gift 🎁</p>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-3 mt-2">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <div></div>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn" onclick="pressBackspace()" style="font-size:1rem;">⌫</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+     PHASE 2 — FLOWER BURST TRANSITION
+════════════════════════════════════════════════ -->
+  <div id="flowerBurst">
+    <div id="burstContainer" class="absolute inset-0"></div>
+    <div class="relative z-10 text-center">
+      <p class="font-sacramento text-5xl text-amber-700 opacity-0" id="burstText"
+        style="animation: fadeInUp 0.8s 0.4s ease forwards;">
+        Opening your gift...
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+     PHASE 3 — MEMORY LANE
+════════════════════════════════════════════════ -->
+  <div id="memoryLane">
+
+    <!-- Floating Instagram button -->
+    <div id="igFloat">
+      <a href="https://instagram.com/" target="_blank" rel="noopener" title="Follow on Instagram"
+        class="flex items-center justify-center w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+        style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-6 h-6">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- ── PAGE HEADER ── -->
+    <div class="page-header py-10 px-6 text-center relative overflow-hidden">
+      <!-- decorative petals -->
+      <span class="absolute top-2 left-4 text-3xl opacity-60" style="animation:float 6s ease-in-out infinite;">🌸</span>
+      <span class="absolute top-3 right-6 text-2xl opacity-50"
+        style="animation:float 8s ease-in-out infinite 1s;">🌼</span>
+      <span class="absolute bottom-2 left-1/4 text-xl opacity-40"
+        style="animation:float 7s ease-in-out infinite 2s;">🌺</span>
+
+      <h1 class="font-sacramento text-5xl md:text-7xl text-amber-800 glow-text mb-2">
+        Our Memory Lane
+      </h1>
+      <p class="font-caveat text-xl text-amber-700 opacity-80">
+        ✨ Every moment, treasured forever ✨
+      </p>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="max-w-6xl mx-auto px-4 py-10 space-y-10">
+
+      <!-- ROW 1: Spotify Widget + Note -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- ── SPOTIFY WIDGET (Real Embed) ── -->
+        <div class="card-reveal" id="card-spotify">
+          <!-- Romantic wrapper card -->
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl"
+            style="background: linear-gradient(145deg, #2d0a1e 0%, #4a1030 40%, #1a0a12 100%);">
+
+            <!-- Floating hearts decoration -->
+            <div class="absolute top-3 right-4 text-lg opacity-40" style="animation:float 4s ease-in-out infinite;">🌹
+            </div>
+            <div class="absolute top-6 right-10 text-sm opacity-30" style="animation:float 6s ease-in-out infinite 1s;">
+              💕</div>
+            <div class="absolute bottom-20 left-3 text-sm opacity-25"
+              style="animation:float 5s ease-in-out infinite 2s;">🌸</div>
+
+            <!-- Header badge -->
+            <div class="flex items-center gap-2 px-5 pt-4 pb-2">
+              <svg viewBox="0 0 24 24" fill="#1DB954" class="w-5 h-5 flex-shrink-0">
+                <path
+                  d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+              </svg>
+              <span class="font-poppins text-xs font-semibold tracking-widest uppercase" style="color:#e8a0b8;">Our Song
+                🎵</span>
+            </div>
+
+            <!-- Song title preview -->
+            <div class="px-5 pb-3">
+              <p class="font-caveat text-2xl font-bold" style="color:#f9d0e0;">I Wanna Be Yours</p>
+              <p class="font-poppins text-xs" style="color:#c88aa0;">Arctic Monkeys · AM (2013)</p>
+            </div>
+
+            <!-- Real Spotify Embed -->
+            <div class="px-3 pb-3">
+              <iframe id="spotifyEmbed" style="border-radius:16px;"
+                src="https://open.spotify.com/embed/track/5XeFesFbtLpXzIVDNQP22n?utm_source=generator&theme=0"
+                width="100%" height="152" frameBorder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+              </iframe>
+            </div>
+
+            <!-- Romantic caption -->
+            <div class="px-5 pb-4 text-center">
+              <p class="font-caveat text-base" style="color:#e8a0b8;opacity:0.85;">
+                🌹 &ldquo;I wanna be yours...&rdquo; &mdash; just like this song says 💕
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STICKY NOTE / LETTER ── -->
+        <div class="card-reveal" id="card-note" style="transition-delay:0.15s;">
+          <div class="relative pt-4">
+            <div class="pushpin"></div>
+            <div class="note-paper rounded-xl shadow-xl p-6 min-h-48"
+              style="animation: wobble 4s ease-in-out infinite;">
+              <div class="relative z-10">
+                <p class="font-caveat text-2xl text-amber-800 font-bold mb-3">Hey, you 💛</p>
+                <p class="font-caveat text-lg text-amber-700 leading-relaxed">
+                  I made this little corner of the internet just for you.<br><br>
+                  Every photo, every song, every memory here —<br>
+                  they all remind me of how lucky I am<br>
+                  to have you in my life. 🌼<br><br>
+                  Thank you for being you.
+                </p>
+                <p class="font-caveat text-xl text-amber-800 mt-4 font-bold">— Always yours 🌸</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 2: PHOTO GALLERY -->
+      <div class="card-reveal" id="card-gallery" style="transition-delay:0.3s;">
+        <h2 class="font-caveat text-3xl text-amber-800 mb-6 text-center">📸 Our Moments</h2>
+
+        <!-- Lightbox overlay -->
+        <div id="lightbox" onclick="closeLightbox()"
+          style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;">
+          <img id="lightboxImg" src="" alt=""
+            style="max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);object-fit:contain;" />
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6">
+
+          <!-- Polaroid 1 -->
+          <div class="polaroid" style="transform:rotate(-4deg);max-width:190px;width:100%;cursor:zoom-in;"
+            onclick="openLightbox('photo_2026-06-29_06-43-41.jpg')">
+            <div class="tape"></div>
+            <div style="width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:4px;">
+              <img src="photo_2026-06-29_06-43-41.jpg" alt="Memory 1" loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+            </div>
+            <div class="caption">Our first winter✦_✦</div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="polaroid" style="transform:rotate(-2deg);max-width:190px;width:100%;cursor:zoom-in;"
+            onclick="openLightbox('photo_2026-06-29_06-43-45.jpg')">
+            <div class="tape" style="transform:translateX(-50%) rotate(-4deg);"></div>
+            <div style="width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:4px;">
+              <img src="photo_2026-06-29_06-43-45.jpg" alt="Memory 3" loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
+            </div>
+            <div class="caption">Our first hug 💖</div>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div class="polaroid" style="transform:rotate(5deg);max-width:190px;width:100%;cursor:zoom-in;"
+            onclick="openLightbox('photo_2026-06-29_06-43-46 (2).jpg')">
+            <div class="tape" style="transform:translateX(-50%) rotate(3deg);"></div>
+            <div style="width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:4px;">
+              <img src="photo_2026-06-29_06-43-46 (2).jpg" alt="Memory 4" loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+            </div>
+            <div class="caption">Always & forever 💛</div>
+          </div>
+
+          <!-- Polaroid 5 -->
+          <div class="polaroid" style="transform:rotate(-3deg);max-width:190px;width:100%;cursor:zoom-in;"
+            onclick="openLightbox('photo_2026-06-29_06-43-46.jpg')">
+            <div class="tape" style="transform:translateX(-50%) rotate(-2deg);"></div>
+            <div style="width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:4px;">
+              <img src="photo_2026-06-29_06-43-46.jpg" alt="Memory 5" loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
+            </div>
+            <div class="caption">your beauty 💖</div>
+          </div>
+
+          <!-- Polaroid 6 -->
+          <div class="polaroid" style="transform:rotate(2deg);max-width:190px;width:100%;cursor:zoom-in;"
+            onclick="openLightbox('photo_2026-06-29_06-43-47.jpg')">
+            <div class="tape" style="transform:translateX(-50%) rotate(4deg);"></div>
+            <div style="width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:4px;">
+              <img src="photo_2026-06-29_06-43-47.jpg" alt="Memory 6" loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+            </div>
+            <div class="caption">Our love 💖✨</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ROW 3: MEMORY MAP + VOICE NOTE -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+
+        <!-- ── DISTANCE MAP ── -->
+        <div
+          class="card-reveal md:col-span-3 relative w-full p-6 bg-[#fdfbf7] rounded-3xl shadow-xl border border-yellow-100 overflow-hidden font-sans"
+          id="card-map" style="transition-delay:0.45s;">
+
+          <!-- Sarlavha -->
+          <div class="text-center mb-6">
+            <h2 class="text-3xl font-bold text-amber-800 tracking-wide font-caveat">Oramizdagi Masofa</h2>
+            <p class="text-sm text-amber-600 mt-1 font-poppins">Bizni masofalar ajratib tursa ham, qalbimiz doim birga!
+              💛</p>
+          </div>
+
+          <!-- Xarita Konteyneri -->
+          <div
+            class="relative w-full h-80 bg-emerald-50 rounded-2xl border border-emerald-100 overflow-hidden flex items-center justify-center">
+
+            <!-- Orqa fondagi kataklar (Grid effect) -->
+            <div
+              class="absolute inset-0 bg-[linear-gradient(to_right,#e2f5e9_1px,transparent_1px),linear-gradient(to_bottom,#e2f5e9_1px,transparent_1px)] bg-[size:20px_20px] opacity-60">
+            </div>
+
+            <!-- SVG Animatsiya Qatlami -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 500 300" fill="none"
+              xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <!-- Harakatlanuvchi Nuqtali Chiziq (Route) -->
+              <path d="M 380,60 Q 250,150 120,240" stroke="#f43f5e" stroke-width="3" stroke-dasharray="8, 6"
+                class="animate-route-line" />
+            </svg>
+
+            <!-- Toshkent Nuqtasi (Yuqorida o'ngda) -->
+            <div class="absolute top-[50px] right-[15%] md:right-[20%] flex flex-col items-center">
+              <!-- Pulsatsiya effekti -->
+              <span class="absolute inline-flex h-6 w-6 rounded-full bg-rose-400 opacity-75 animate-ping"></span>
+              <!-- Shahar belgisi (Yurakcha) -->
+              <div
+                class="relative z-10 bg-rose-500 text-white p-2 rounded-full shadow-lg transform hover:scale-110 transition-transform cursor-pointer">
+                ❤️
+              </div>
+              <span
+                class="mt-1 px-2 py-0.5 bg-white/90 backdrop-blur-sm rounded-md text-xs font-semibold text-amber-900 shadow-sm border border-amber-100">Toshkent</span>
+            </div>
+
+            <!-- Termiz Nuqtasi (Pastda chapda) -->
+            <div class="absolute bottom-[50px] left-[15%] md:left-[20%] flex flex-col items-center">
+              <!-- Pulsatsiya effekti -->
+              <span class="absolute inline-flex h-6 w-6 rounded-full bg-rose-400 opacity-75 animate-ping"></span>
+              <!-- Shahar belgisi (Yurakcha) -->
+              <div
+                class="relative z-10 bg-rose-500 text-white p-2 rounded-full shadow-lg transform hover:scale-110 transition-transform cursor-pointer">
+                ❤️
+              </div>
+              <span
+                class="mt-1 px-2 py-0.5 bg-white/90 backdrop-blur-sm rounded-md text-xs font-semibold text-amber-900 shadow-sm border border-amber-100">Termiz</span>
+            </div>
+
+            <!-- Markazdagi Masofa Ko'rsatgichi -->
+            <div
+              class="absolute top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 bg-amber-50/90 backdrop-blur-sm px-4 py-2 rounded-full border border-amber-200 shadow-md flex items-center gap-2">
+              <span class="flex h-2 w-2 relative">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="text-sm font-bold text-amber-950 font-poppins">~680 km</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── VOICE NOTE WIDGET ── -->
+        <div class="card-reveal md:col-span-2" id="card-voice" style="transition-delay:0.6s;">
+          <h2 class="font-caveat text-3xl text-amber-800 mb-4">🎙️ Voice Note</h2>
+
+          <div class="bg-white rounded-3xl shadow-xl p-5 border border-yellow-100">
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg"
+                style="background: linear-gradient(135deg, #FFE87A, #FFD43B);">🌼</div>
+              <div>
+                <p class="font-poppins font-semibold text-amber-900 text-sm">Special Message</p>
+                <p class="font-poppins text-xs text-gray-400">Just for you 💛</p>
+              </div>
+            </div>
+
+            <!-- Audio player -->
+            <div class="flex items-center gap-3 bg-amber-50 rounded-2xl px-4 py-3" id="voicePlayerBar">
+              <button id="voicePlayBtn" onclick="toggleVoicePlay()"
+                class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm flex-shrink-0 transition-all hover:scale-105 shadow-md"
+                style="background: linear-gradient(135deg, #D4A017, #E8C547);">
+                ▶
+              </button>
+
+              <!-- Waveform -->
+              <div class="flex items-center gap-0.5 flex-1 h-8" id="voiceWaveform">
+                <!-- bars generated by JS -->
+              </div>
+
+              <span class="font-poppins text-xs text-gray-500 flex-shrink-0" id="voiceDuration">0:02</span>
+            </div>
+
+            <!-- Hidden audio element pointing to the uploaded mp4 video -->
+            <audio id="voiceAudio" preload="auto">
+              <source src="video_2026-06-29_07-07-43.mp4" type="audio/mp4">
+            </audio>
+          </div>
+          <!-- ── LITTLE EXTRAS ── -->
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl shadow-md p-4 text-center border border-yellow-100">
+              <div class="text-2xl mb-1">💛</div>
+              <p class="font-caveat text-amber-800 text-lg font-bold">more than 1 year</p>
+              <p class="font-poppins text-xs text-gray-500">our time</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-md p-4 text-center border border-yellow-100">
+              <div class="text-2xl mb-1">🌸</div>
+              <p class="font-caveat text-amber-800 text-lg font-bold">∞</p>
+              <p class="font-poppins text-xs text-gray-500">reasons I care</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 4: FOOTER MESSAGE -->
+      <div class="card-reveal text-center py-10" id="card-footer" style="transition-delay:0.75s;">
+        <div class="inline-block relative">
+          <div class="tape"
+            style="position:relative;left:50%;transform:translateX(-50%) rotate(-2deg);display:inline-block;margin-bottom:8px;">
+          </div>
+          <p class="font-sacramento text-4xl md:text-5xl text-amber-700 glow-text mb-4">
+            Made with love, just for you
+          </p>
+
+          <!-- Instagram Link -->
+          <a href="https://www.instagram.com/joker_evil.007?igsh=MWJoMHE2cTczbXFzMg==" target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 text-white rounded-full shadow-lg hover:scale-105 transition-transform duration-300 font-poppins text-sm font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.036 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+            </svg>
+            @joker_evil.007
+          </a>
+        </div>
+        <div class="flex justify-center gap-3 text-2xl mt-4" style="animation:float 5s ease-in-out infinite;">
+          🌸 💛 🌼 💛 🌸
+        </div>
+        <p class="font-caveat text-amber-600 mt-4 text-lg">
+          2026 · Always & forever 🌙
+        </p>
+      </div>
+
+    </div><!-- /max-w-6xl -->
+  </div><!-- /#memoryLane -->
+
+
+  <!-- ════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+  <script>
+    // ─── CONFIG ───────────────────────────────────────
+    const CORRECT_PIN = '0310';
+    const START_DATE = new Date('2025-03-10'); // ← Change to your anniversary date
+    const IG_LINK = 'https://www.instagram.com/joker_evil.007?igsh=MWJoMHE2cTczbXFzMg==';      // ← Change to your Instagram URL
+    const SONGS = [
+      { title: 'I Wanna Be Yours', artist: 'Arctic Monkeys', duration: '3:03' },
+      { title: 'Perfect', artist: 'Ed Sheeran', duration: '4:23' },
+      { title: 'Can\'t Help Falling', artist: 'Elvis Presley', duration: '2:57' },
+      { title: 'All of Me', artist: 'John Legend', duration: '4:29' },
+      { title: 'Lover', artist: 'Taylor Swift', duration: '3:41' },
+    ];
+    // ────────────────────────────────────────────────
+
+    // Set Instagram link
+    document.querySelector('#igFloat a').href = IG_LINK;
+
+    // Days together counter is hardcoded now.
+
+
+    // ─── PHASE 1: PIN LOGIC ──────────────────────────
+    let pinBuffer = '';
+    const dots = [0, 1, 2, 3].map(i => document.getElementById('dot' + i));
+
+    function pressKey(key) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += key;
+      updateDots();
+      if (pinBuffer.length === 4) checkPin();
+    }
+
+    function pressBackspace() {
+      if (!pinBuffer.length) return;
+      pinBuffer = pinBuffer.slice(0, -1);
+      updateDots();
+    }
+
+    function updateDots() {
+      dots.forEach((d, i) => {
+        d.classList.toggle('filled', i < pinBuffer.length);
+        d.classList.remove('error');
+      });
+    }
+
+    function checkPin() {
+      if (pinBuffer === CORRECT_PIN) {
+        document.getElementById('lockIcon').textContent = '🔓';
+        dots.forEach(d => d.style.background = '#4CAF50');
+        setTimeout(startFlowerBurst, 600);
+      } else {
+        dots.forEach(d => d.classList.add('error'));
+        navigator.vibrate && navigator.vibrate([100, 50, 100]);
+        setTimeout(() => {
+          pinBuffer = '';
+          updateDots();
+          dots.forEach(d => d.classList.remove('error'));
+        }, 800);
+      }
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lockScreen').style.display === 'none') return;
+      if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+      if (e.key === 'Backspace') pressBackspace();
+    });
+
+
+    // ─── PHASE 2: FLOWER BURST ───────────────────────
+    const FLOWERS = ['🌸', '🌼', '🌺', '🌻', '🌷', '💐', '🌹', '🏵️', '✿'];
+
+    function startFlowerBurst() {
+      const burst = document.getElementById('flowerBurst');
+      const container = document.getElementById('burstContainer');
+      burst.style.display = 'flex';
+
+      // Spawn flowers in waves
+      let count = 0;
+      const total = 80;
+
+      function spawnFlower() {
+        if (count >= total) return;
+        const el = document.createElement('div');
+        el.className = 'burst-flower';
+        el.textContent = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
+        const size = 2 + Math.random() * 3.5;
+        el.style.fontSize = size + 'rem';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.top = 20 + Math.random() * 70 + 'vh';
+        el.style.animationDelay = Math.random() * 0.6 + 's';
+        el.style.animationDuration = (1.2 + Math.random() * 1) + 's';
+        container.appendChild(el);
+        count++;
+      }
+
+      const spawnInterval = setInterval(() => {
+        for (let i = 0; i < 6; i++) spawnFlower();
+      }, 100);
+
+      // After 2.2s start fading out and reveal phase 3
+      setTimeout(() => {
+        clearInterval(spawnInterval);
+        burst.style.transition = 'opacity 0.9s ease';
+        burst.style.opacity = '0';
+        setTimeout(() => {
+          burst.style.display = 'none';
+          document.getElementById('lockScreen').style.display = 'none';
+          revealMemoryLane();
+        }, 900);
+      }, 2200);
+    }
+
+
+    // ─── PHASE 3: MEMORY LANE ────────────────────────
+    function revealMemoryLane() {
+      const ml = document.getElementById('memoryLane');
+      ml.style.display = 'block';
+      requestAnimationFrame(() => {
+        ml.classList.add('visible');
+        setupWaveform();
+        observeCards();
+      });
+    }
+
+    // Intersection Observer for card reveals
+    function observeCards() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.card-reveal').forEach(el => {
+        io.observe(el);
+        // Immediately reveal cards already in viewport
+      });
+
+      // Trigger reveal for all initially visible cards
+      document.querySelectorAll('.card-reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          setTimeout(() => el.classList.add('revealed'), 200);
+        }
+      });
+    }
+
+
+    // ─── SPOTIFY PLAYER LOGIC ────────────────────────
+    let musicPlaying = false;
+    let currentSong = 0;
+    let musicTimer = null;
+    let progressPct = 35;
+
+    function toggleMusicPlay() {
+      musicPlaying = !musicPlaying;
+      const btn = document.getElementById('musicPlayBtn');
+      const vinyl = document.getElementById('vinylRecord');
+
+      btn.textContent = musicPlaying ? '⏸' : '▶';
+      vinyl.style.animationPlayState = musicPlaying ? 'running' : 'paused';
+
+      if (musicPlaying) {
+        musicTimer = setInterval(() => {
+          progressPct = Math.min(progressPct + 0.05, 100);
+          document.getElementById('musicProgress').style.width = progressPct + '%';
+          if (progressPct >= 100) { progressPct = 0; nextSong(); }
+        }, 200);
+      } else {
+        clearInterval(musicTimer);
+      }
+    }
+
+    function loadSong(idx) {
+      const s = SONGS[idx];
+      document.getElementById('songTitle').textContent = s.title;
+      document.getElementById('songArtist').textContent = s.artist;
+      document.querySelector('.vinyl').style.animationPlayState = musicPlaying ? 'running' : 'paused';
+      progressPct = 0;
+      document.getElementById('musicProgress').style.width = '0%';
+    }
+
+    function nextSong() {
+      currentSong = (currentSong + 1) % SONGS.length;
+      loadSong(currentSong);
+    }
+    function prevSong() {
+      currentSong = (currentSong - 1 + SONGS.length) % SONGS.length;
+      loadSong(currentSong);
+    }
+
+
+    // ─── VOICE NOTE ──────────────────────────────────
+    let voicePlaying = false;
+    let waveAnimFrame = null;
+    const voiceAudio = document.getElementById('voiceAudio');
+
+    function setupWaveform() {
+      const wf = document.getElementById('voiceWaveform');
+      wf.innerHTML = '';
+      const barCount = 32;
+      for (let i = 0; i < barCount; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'wave-bar';
+        const h = 4 + Math.random() * 18;
+        bar.style.height = h + 'px';
+        bar.style.animationDelay = (i * 0.04) + 's';
+        bar.style.animationDuration = (0.3 + Math.random() * 0.5) + 's';
+        wf.appendChild(bar);
+      }
+    }
+
+    function toggleVoicePlay() {
+      voicePlaying = !voicePlaying;
+      const btn = document.getElementById('voicePlayBtn');
+      const bar = document.getElementById('voicePlayerBar');
+
+      btn.textContent = voicePlaying ? '⏸' : '▶';
+      btn.style.background = voicePlaying
+        ? 'linear-gradient(135deg, #e05e9b, #c02080)'
+        : 'linear-gradient(135deg, #D4A017, #E8C547)';
+
+      if (voicePlaying) {
+        bar.classList.add('playing');
+        // animate bars when playing
+        document.querySelectorAll('#voiceWaveform .wave-bar').forEach(b => {
+          b.style.animation = `waveform ${0.3 + Math.random() * 0.5}s ease-in-out infinite alternate`;
+        });
+        // Try to play real audio if src provided
+        voiceAudio.play().catch(() => { });
+      } else {
+        bar.classList.remove('playing');
+        document.querySelectorAll('#voiceWaveform .wave-bar').forEach((b, i) => {
+          const h = 4 + Math.random() * 18;
+          b.style.animation = 'none';
+          b.style.height = h + 'px';
+        });
+        voiceAudio.pause();
+      }
+    }
+
+    // Update voice note duration from real audio
+    voiceAudio.addEventListener('loadedmetadata', () => {
+      const m = Math.floor(voiceAudio.duration / 60);
+      const s = Math.floor(voiceAudio.duration % 60).toString().padStart(2, '0');
+      document.getElementById('voiceDuration').textContent = `${m}:${s}`;
+    });
+    voiceAudio.addEventListener('ended', () => {
+      voicePlaying = false;
+      document.getElementById('voicePlayBtn').textContent = '▶';
+      document.getElementById('voicePlayBtn').style.background = 'linear-gradient(135deg, #D4A017, #E8C547)';
+      document.getElementById('voicePlayerBar').classList.remove('playing');
+      setupWaveform();
+    });
+
+
+    // ─── MAP PINS ─────────────────────────────────────
+    function showPinInfo(text) {
+      const popup = document.getElementById('pinPopup');
+      document.getElementById('pinPopupText').textContent = text;
+      popup.classList.remove('hidden');
+      clearTimeout(popup._timer);
+      popup._timer = setTimeout(() => popup.classList.add('hidden'), 2500);
+    }
+
+    // ─── LIGHTBOX ─────────────────────────────────────
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      lb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+      document.getElementById('lightboxImg').src = '';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+
+</html>
